@@ -36,7 +36,7 @@ const features: Feature[] = [
     eyebrow: "Digital records",
     title: "History that reads like a chart",
     summary:
-      "Diagnoses, symptoms, prescriptions, and lab results captured in a consistent structure — not scattered across notes.",
+      "Diagnoses, symptoms, prescriptions, and lab results are captured in a consistent format instead of being scattered across notes.",
     icon: FileText,
     image: digitalRecordsImage,
     benefits: [
@@ -54,7 +54,7 @@ const features: Feature[] = [
     icon: MessageSquareLock,
     image: patientCommunicationImage,
     benefits: [
-      "Message patients directly from their chart — no separate inbox to check.",
+      "Message patients directly from their chart without checking a separate inbox.",
       "Patients control which clinicians can access their history, and can revoke it.",
       "Every conversation stays attached to the care relationship it belongs to.",
     ],
@@ -119,7 +119,7 @@ export default function Features() {
             Everything a practice runs on, in one place
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Purpose-built for clinical workflows — not a generic CRM with
+            Purpose-built for clinical workflows, not a generic CRM with
             medical labels applied on top.
           </p>
         </div>

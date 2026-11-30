@@ -19,7 +19,7 @@ export function ChatHeader({ name, profilePicture, subtitle }: Props) {
       </Avatar>
 
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold">{name ?? "—"}</p>
+        <p className="truncate text-sm font-semibold">{name ?? "Name unavailable"}</p>
         {subtitle && (
           <p className="truncate text-xs text-muted-foreground">{subtitle}</p>
         )}

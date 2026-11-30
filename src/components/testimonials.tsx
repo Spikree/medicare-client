@@ -13,7 +13,7 @@ const testimonials = [
     name: "Dr. Michael Chen",
     specialty: "Cardiology",
     rating: 5,
-    text: "Patient history is one click from the roster, and the record structure actually matches how I think about a visit — diagnosis, symptoms, what I prescribed.",
+    text: "Patient history is one click from the roster, and the record structure actually matches how I think about a visit: diagnosis, symptoms, what I prescribed.",
   },
   {
     name: "Dr. Emily Rodriguez",

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 type PageHeaderProps = {
   title: string;
+  titleBadge?: ReactNode;
   description?: string;
   /** Actions rendered at the trailing edge — buttons, menus, filters. */
   actions?: ReactNode;
@@ -15,6 +16,7 @@ type PageHeaderProps = {
  */
 export function PageHeader({
   title,
+  titleBadge,
   description,
   actions,
   className,
@@ -27,9 +29,12 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0">
-        <h1 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">
-          {title}
-        </h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h1 className="min-w-0 truncate text-xl font-semibold tracking-tight sm:text-2xl">
+            {title}
+          </h1>
+          {titleBadge}
+        </div>
         {description && (
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             {description}

@@ -62,33 +62,45 @@ const AddPatientHealthInfo = () => {
 
         <div className="space-y-4 py-1">
           <div className="space-y-2">
-            <Label htmlFor="allergies">Known allergies</Label>
-            <Input
-              id="allergies"
-              readOnly={!isEditingHealthInfo}
-              value={
-                isEditingHealthInfo
-                  ? allergies
-                  : allergiesAndHealthInfo?.allergies ?? ""
-              }
-              onChange={(e) => setAllergies(e.target.value)}
-              placeholder="e.g. Penicillin, peanuts"
-            />
+            {isEditingHealthInfo ? (
+              <>
+                <Label htmlFor="allergies">Known allergies</Label>
+                <Input
+                  id="allergies"
+                  value={allergies}
+                  onChange={(e) => setAllergies(e.target.value)}
+                  placeholder="e.g. Penicillin, peanuts"
+                />
+              </>
+            ) : (
+              <>
+                <span className="text-sm font-medium leading-none">Known allergies</span>
+                <p className="min-h-10 cursor-default break-words rounded-md border border-input bg-muted px-3 py-2 text-sm">
+                  {allergiesAndHealthInfo?.allergies || "Not recorded"}
+                </p>
+              </>
+            )}
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="general-health-info">General health info</Label>
-            <Textarea
-              id="general-health-info"
-              readOnly={!isEditingHealthInfo}
-              value={
-                isEditingHealthInfo
-                  ? healthInfo
-                  : allergiesAndHealthInfo?.generalHealthInfo ?? ""
-              }
-              onChange={(e) => setHealthInfo(e.target.value)}
-              placeholder="Ongoing conditions, medication you take regularly, anything a clinician should know"
-            />
+            {isEditingHealthInfo ? (
+              <>
+                <Label htmlFor="general-health-info">General health info</Label>
+                <Textarea
+                  id="general-health-info"
+                  value={healthInfo}
+                  onChange={(e) => setHealthInfo(e.target.value)}
+                  placeholder="Ongoing conditions, medication you take regularly, anything a clinician should know"
+                />
+              </>
+            ) : (
+              <>
+                <span className="text-sm font-medium leading-none">General health info</span>
+                <p className="min-h-[84px] cursor-default whitespace-pre-wrap break-words rounded-md border border-input bg-muted px-3 py-2 text-sm leading-relaxed">
+                  {allergiesAndHealthInfo?.generalHealthInfo || "Not recorded"}
+                </p>
+              </>
+            )}
           </div>
         </div>
 

@@ -195,7 +195,7 @@ const ProfilePage = () => {
                 {isEditing && (
                   <Label
                     htmlFor="profile-upload"
-                    className="absolute inset-0 flex cursor-pointer items-center justify-center rounded-full bg-foreground/55 opacity-0 transition-opacity hover:opacity-100"
+                    className="absolute inset-0 flex cursor-pointer items-center justify-center rounded-full bg-foreground/55"
                   >
                     <Camera className="h-7 w-7 text-background" />
                     <span className="sr-only">Upload a new photo</span>
@@ -212,7 +212,7 @@ const ProfilePage = () => {
 
               {isEditing && (
                 <p className="text-center text-xs text-muted-foreground">
-                  Hover the photo and click the camera to upload a new one.
+                  Select the camera icon to upload a new photo.
                 </p>
               )}
             </CardContent>
@@ -232,7 +232,7 @@ const ProfilePage = () => {
                   label="Plan"
                   value={
                     <>
-                      {authUser.subscription?.plan ?? "—"}
+                      {authUser.subscription?.plan ?? "Not available"}
                       {authUser.subscription?.status
                         ? ` · ${authUser.subscription.status}`
                         : ""}

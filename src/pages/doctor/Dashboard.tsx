@@ -62,14 +62,20 @@ const Dashboard = () => {
 
           <div className="p-4">
             <Tabs defaultValue="current">
-              <TabsList>
-                <TabsTrigger value="current">
+              <TabsList className="w-full sm:w-auto">
+                <TabsTrigger
+                  className="max-sm:flex-1 max-sm:border max-sm:border-transparent max-sm:data-[state=active]:border-primary max-sm:data-[state=active]:bg-transparent max-sm:data-[state=active]:shadow-none"
+                  value="current"
+                >
                   Current
                   <span className="ml-1.5 tabular text-xs text-muted-foreground">
                     {currentPatients.length}
                   </span>
                 </TabsTrigger>
-                <TabsTrigger value="old">
+                <TabsTrigger
+                  className="max-sm:flex-1 max-sm:border max-sm:border-transparent max-sm:data-[state=active]:border-primary max-sm:data-[state=active]:bg-transparent max-sm:data-[state=active]:shadow-none"
+                  value="old"
+                >
                   Discharged
                   <span className="ml-1.5 tabular text-xs text-muted-foreground">
                     {oldPatients.length}

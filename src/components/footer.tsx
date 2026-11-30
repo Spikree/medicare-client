@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="lg:pr-8">
             <Logo tone="inverted" />
             <p className="mt-4 text-sm leading-relaxed">
-              Practice management for clinicians — records, labs, and secure
+              Practice management for clinicians, with records, labs, and secure
               messaging in one system.
             </p>
             <div className="mt-6 flex gap-2">

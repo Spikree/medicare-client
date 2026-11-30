@@ -126,7 +126,6 @@ const PatientAccordion = ({
                   <Link
                     to={`/patientAiSummary/${patient?.patient}/${patient.name}`}
                   >
-                    <Sparkles />
                     AI summary
                   </Link>
                 </Button>

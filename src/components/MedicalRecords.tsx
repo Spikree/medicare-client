@@ -148,7 +148,6 @@ const MedicalRecords = ({
             onClick={() => setIsAllergiesAndHealthInfoOpen(true)}
             variant="outline"
           >
-            <HeartPulse />
             Health info
           </Button>
         </div>
@@ -261,7 +260,7 @@ const MedicalRecords = ({
       >
         <AlertDialogContent>
           <AlertDialogTitle>
-            {patientName ?? "Patient"} — health info
+            {patientName ?? "Patient"}: Health info
           </AlertDialogTitle>
           <AlertDialogDescription>
             {allergiesAndHealthInfo?.createdOn
@@ -273,16 +272,17 @@ const MedicalRecords = ({
 
           <div className="space-y-4 py-2">
             <div className="space-y-2">
-              <Label>Known allergies</Label>
-              <Input readOnly value={allergiesAndHealthInfo?.allergies ?? ""} />
+              <span className="text-sm font-medium leading-none">Known allergies</span>
+              <p className="min-h-10 cursor-default break-words rounded-md border border-input bg-muted px-3 py-2 text-sm">
+                {allergiesAndHealthInfo?.allergies || "Not recorded"}
+              </p>
             </div>
 
             <div className="space-y-2">
-              <Label>General health info</Label>
-              <Textarea
-                readOnly
-                value={allergiesAndHealthInfo?.generalHealthInfo ?? ""}
-              />
+              <span className="text-sm font-medium leading-none">General health info</span>
+              <p className="min-h-[84px] cursor-default whitespace-pre-wrap break-words rounded-md border border-input bg-muted px-3 py-2 text-sm leading-relaxed">
+                {allergiesAndHealthInfo?.generalHealthInfo || "Not recorded"}
+              </p>
             </div>
           </div>
 

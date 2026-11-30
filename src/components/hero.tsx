@@ -35,7 +35,7 @@ export default function Hero() {
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               MedCare Pro brings patient records, lab results, and secure
-              messaging into one system — so your team spends less time on
+              messaging into one system so your team spends less time on
               admin and more time on care.
             </p>
 
