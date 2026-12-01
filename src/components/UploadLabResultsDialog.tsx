@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { isAllowedLabUpload, labResultFileAccept } from "@/utils/labResultFiles";
 import { FileText, Loader2, Upload, X } from "lucide-react";
 
 type Props = {
@@ -27,7 +28,6 @@ type Props = {
   description?: string;
 };
 
-const ACCEPTED = ".pdf,.jpg,.jpeg,.png,.doc,.docx";
 
 /**
  * Single upload dialog shared by the patient's own upload flow and the
@@ -47,6 +47,8 @@ export function UploadLabResultsDialog({
   isUploading,
   description = "Attach a lab report or medical document to this record.",
 }: Props) {
+  const invalidFile = selectedFile !== null && !isAllowedLabUpload(selectedFile);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -73,7 +75,7 @@ export function UploadLabResultsDialog({
               ref={fileInputRef}
               className="hidden"
               onChange={onFileChange}
-              accept={ACCEPTED}
+              accept={labResultFileAccept}
             />
 
             {selectedFile ? (
@@ -112,9 +114,14 @@ export function UploadLabResultsDialog({
                   Choose a file to upload
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  PDF, JPG, PNG, DOC or DOCX
+                  PDF, JPG, PNG, WebP or GIF
                 </span>
               </button>
+            )}
+            {invalidFile && (
+              <p role="alert" className="text-sm text-destructive">
+                Choose a PDF, JPG, PNG, WebP or GIF file.
+              </p>
             )}
           </div>
         </div>
@@ -125,7 +132,7 @@ export function UploadLabResultsDialog({
           </Button>
           <Button
             onClick={onSubmit}
-            disabled={isUploading || !selectedFile || !title.trim()}
+            disabled={isUploading || !selectedFile || invalidFile || !title.trim()}
           >
             {isUploading && <Loader2 className="animate-spin" />}
             {isUploading ? "Uploading…" : "Upload"}

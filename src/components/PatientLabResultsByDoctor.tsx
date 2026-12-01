@@ -3,6 +3,7 @@ import type { PatientLabResults } from "@/store/DoctorStore";
 import { FileText, Loader2 } from "lucide-react";
 import LabResultGrid from "@/components/LabResultGrid";
 import EmptyState from "@/components/EmptyState";
+import { isSupportedLabResult } from "@/utils/labResultFiles";
 
 interface Props {
   doctorId: string;
@@ -21,7 +22,8 @@ const PatientLabResultsByDoctor = ({
     getLabResultsByDoctor(doctorId);
   }, [getLabResultsByDoctor, doctorId]);
 
-  const count = LabResultsByDoctorList?.length ?? 0;
+  const results = LabResultsByDoctorList?.filter(isSupportedLabResult) ?? [];
+  const count = results.length;
 
   return (
     <div>
@@ -40,7 +42,7 @@ const PatientLabResultsByDoctor = ({
           Loading lab results…
         </div>
       ) : count > 0 ? (
-        <LabResultGrid results={LabResultsByDoctorList} />
+        <LabResultGrid results={results} />
       ) : (
         <EmptyState
           icon={FileText}

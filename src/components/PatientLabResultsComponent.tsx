@@ -5,6 +5,7 @@ import type React from "react";
 import UploadLabResultsDialog from "@/components/UploadLabResultsDialog";
 import LabResultGrid from "@/components/LabResultGrid";
 import EmptyState from "@/components/EmptyState";
+import { isSupportedLabResult } from "@/utils/labResultFiles";
 
 interface Props {
   patientLabResults: PatientLabResults[];
@@ -32,7 +33,8 @@ const PatientLabResultsComponent = ({
   handleFileUpload,
 }: Props) => {
   const { isUploadingLabResults } = DoctorStore();
-  const count = patientLabResults?.length ?? 0;
+  const results = patientLabResults?.filter(isSupportedLabResult) ?? [];
+  const count = results.length;
 
   return (
     <div>
@@ -65,7 +67,7 @@ const PatientLabResultsComponent = ({
       />
 
       {count > 0 ? (
-        <LabResultGrid results={patientLabResults} />
+        <LabResultGrid results={results} />
       ) : (
         <EmptyState
           icon={FileText}
