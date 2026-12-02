@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Calendar, Loader2, Mail, MessageSquare, Sparkles, Users } from "lucide-react";
+import { Calendar, Loader2, Mail, MessageSquare, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import EmptyState from "@/components/EmptyState";
 
