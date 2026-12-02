@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
+import { useLocation } from "react-router-dom";
 import CheckoutForm from "./CheckoutForm";
 import { useAuthStore } from "@/store/useAuthStore";
 import { AlertCircle, Loader2, ShieldCheck } from "lucide-react";
@@ -21,6 +22,8 @@ export default function CheckoutPage() {
   const [error, setError] = useState("");
 
   const { authUser } = useAuthStore();
+  const { state } = useLocation();
+  const returnTo = typeof state?.returnTo === "string" ? state.returnTo : undefined;
 
   const hasFetched = useRef(false);
 
@@ -109,6 +112,7 @@ export default function CheckoutPage() {
               <CheckoutForm
                 clientSecret={clientSecret}
                 hasHadTrial={hasHadTrial}
+                returnTo={returnTo}
               />
             </Elements>
           </div>

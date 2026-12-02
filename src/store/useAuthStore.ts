@@ -11,8 +11,11 @@ interface authUser {
   bio?: string;
   profilePicture?: string;
   doctorId?: string;
+  entitlement?: {
+    entitled: boolean;
+  };
   subscription?: {
-    status: "trailing" | "active" | "past_due" | "canceled" | "expired";
+    status: "trialing" | "active" | "past_due" | "canceled" | "expired";
     plan: "premium" | "basic";
     trialEndsAt: Date;
     billingCycleEndsAt?: Date;
@@ -27,14 +30,14 @@ interface AuthStore {
     name: string,
     role: "doctor" | "patient",
   ) => Promise<void>;
-  checkAuth: () => Promise<void>;
+  checkAuth: (options?: { background?: boolean; signal?: AbortSignal }) => Promise<authUser | null>;
   logout: () => Promise<void>;
 
   authUser: authUser | null;
   isCheckingAuth: boolean;
 }
 
-export const useAuthStore = create<AuthStore>((set) => ({
+export const useAuthStore = create<AuthStore>((set, get) => ({
   authUser: null,
   isCheckingAuth: false,
   login: async (email: string, password: string) => {
@@ -47,6 +50,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
       set({ authUser: response.data.user });
       localStorage.setItem("user_role", response.data.user.role);
       toast(response.data.message);
+      await get().checkAuth({ background: true });
     } catch (error) {
       const axiosError = error as AxiosError<{ message: string }>;
       const errorMessage =
@@ -73,6 +77,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
       set({ authUser: response.data.user });
       toast(response.data.message);
       localStorage.setItem("user_role", response.data.user.role);
+      await get().checkAuth({ background: true });
     } catch (error) {
       const axiosError = error as AxiosError<{ message: string }>;
       const errorMessage =
@@ -98,15 +103,23 @@ export const useAuthStore = create<AuthStore>((set) => ({
     }
   },
 
-  checkAuth: async () => {
-    set({ isCheckingAuth: true });
+  checkAuth: async ({ background = false, signal } = {}) => {
+    if (!background) set({ isCheckingAuth: true });
+
     try {
-      const response = await axiosInstance.get("/auth/checkAuth");
-      set({ authUser: response.data });
+      const { data } = await axiosInstance.get<authUser>("/auth/checkAuth", {
+        signal,
+        params: { _: Date.now() },
+      });
+      if (signal?.aborted) return null;
+
+      set({ authUser: data });
+      return data;
     } catch (error) {
-      console.log(error);
+      if (!background && !signal?.aborted) console.log(error);
+      return null;
     } finally {
-      set({ isCheckingAuth: false });
+      if (!background) set({ isCheckingAuth: false });
     }
   },
 }));

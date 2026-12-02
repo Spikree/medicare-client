@@ -3,8 +3,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { DoctorStore } from "@/store/DoctorStore";
 import { Send, Loader2, Sparkles, User, ChevronDown, Lock } from "lucide-react";
-import { useEffect, useState, useRef, useMemo } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useEffect, useState, useRef } from "react";
+import { useLocation, useParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -16,29 +16,18 @@ import { cn } from "@/lib/utils";
 const PatientAiSummary = () => {
   const { patientId, patientName } = useParams();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [aiQuery, setAiQuery] = useState<string>("");
   const [showScrollButton, setShowScrollButton] = useState<boolean>(false);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
-  const { authUser } = useAuthStore();
+  const isSubscribed = useAuthStore(
+    (state) => state.authUser?.entitlement?.entitled === true,
+  );
+  const profilePicture = useAuthStore((state) => state.authUser?.profilePicture);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const { askAi, getAiChatHistory, aiChatHistoryList, aiResponseLoading } =
     DoctorStore();
 
-  // --- Subscription Logic ---
-  const isSubscribed = useMemo(() => {
-    if (!authUser?.subscription) return false;
-
-    const now = new Date();
-    const billingEnds = authUser.subscription.billingCycleEndsAt
-      ? new Date(authUser.subscription.billingCycleEndsAt)
-      : null;
-    const trialEnds = authUser.subscription.trialEndsAt
-      ? new Date(authUser.subscription.trialEndsAt)
-      : null;
-
-    // Returns true if either billing or trial is in the future
-    return (billingEnds && billingEnds > now) || (trialEnds && trialEnds > now);
-  }, [authUser]);
 
   // --- Auto-scroll Logic ---
   useEffect(() => {
@@ -83,7 +72,7 @@ const PatientAiSummary = () => {
       toast.error("Patient ID is missing");
       return;
     }
-    if (!aiQuery.trim()) return;
+    if (!isSubscribed || !aiQuery.trim()) return;
 
     askAi(patientId, aiQuery).then(() => {
       setAiQuery("");
@@ -156,7 +145,7 @@ const PatientAiSummary = () => {
                       ) : (
                         <>
                           <AvatarImage
-                            src={authUser?.profilePicture}
+                            src={profilePicture}
                             alt="User"
                           />
                           <AvatarFallback>
@@ -256,7 +245,7 @@ const PatientAiSummary = () => {
               <Button
                 size="lg"
                 className="mt-6 w-full"
-                onClick={() => navigate("/checkOut")}
+                onClick={() => navigate("/checkOut", { state: { returnTo: pathname } })}
               >
                 Set up payment
               </Button>

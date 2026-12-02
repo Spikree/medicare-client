@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   PaymentElement,
   useStripe,
@@ -7,20 +7,30 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AlertCircle, Loader2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function CheckoutForm({
   clientSecret,
   hasHadTrial,
+  returnTo,
 }: {
   clientSecret: string;
   hasHadTrial: boolean;
+  returnTo?: string;
 }) {
   const stripe = useStripe();
   const elements = useElements();
   const [message, setMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
+  const mountedRef = useRef(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => { mountedRef.current = false; };
+  }, []);
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!stripe || !elements) return;
@@ -29,37 +39,39 @@ export default function CheckoutForm({
     setMessage(null);
 
     const isSetupIntent = clientSecret.startsWith("seti_");
-    let error;
+    const returnUrl = new URL("/success", window.location.origin);
+    if (returnTo) returnUrl.searchParams.set("returnTo", returnTo);
+    const options = {
+      elements,
+      confirmParams: { return_url: returnUrl.href },
+      redirect: "if_required" as const,
+    };
 
-    if (isSetupIntent) {
-      const result = await stripe.confirmSetup({
-        elements,
-        confirmParams: {
-          return_url: `${window.location.origin}/success`,
-        },
-      });
-      error = result.error;
-    } else {
-      const result = await stripe.confirmPayment({
-        elements,
-        confirmParams: {
-          return_url: `${window.location.origin}/success`,
-        },
-      });
-      error = result.error;
-    }
+    try {
+      const result = isSetupIntent
+        ? await stripe.confirmSetup(options)
+        : await stripe.confirmPayment(options);
+      if (!mountedRef.current) return;
 
-    if (error) {
-      if (error.type === "card_error" || error.type === "validation_error") {
-        setMessage(
-          error.message ?? "An unexpected error occurred with your card."
-        );
-      } else {
-        setMessage("An unexpected error occurred. Please try again.");
+      if (result.error) {
+        setMessage(result.error.message ?? "Stripe could not confirm checkout. Please try again.");
+        return;
       }
-    }
 
-    setIsLoading(false);
+      const intent = "setupIntent" in result ? result.setupIntent : result.paymentIntent;
+      if (intent?.status === "succeeded") {
+        navigate("/success", {
+          replace: true,
+          state: { confirmedIntent: isSetupIntent ? "setup" : "payment", returnTo },
+        });
+      } else {
+        setMessage("Stripe has not confirmed checkout yet.");
+      }
+    } catch {
+      if (mountedRef.current) setMessage("Could not confirm checkout. Please try again.");
+    } finally {
+      if (mountedRef.current) setIsLoading(false);
+    }
   };
 
   return (
