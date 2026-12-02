@@ -4,10 +4,10 @@ import PageHeader from "@/components/PageHeader";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PatientStore } from "@/store/PatientStore";
 import type { DoctorDetailsInterface } from "@/store/PatientStore";
-import { TabsList } from "@radix-ui/react-tabs";
+
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import MedicalRecordDetailsDialog from "@/components/MedicalRecordDetailsDialog";
@@ -89,10 +89,20 @@ const DoctorDetails = () => {
           />
         </div>
 
-        <Tabs defaultValue="current">
-          <TabsList>
-            <TabsTrigger value="current">Patient record</TabsTrigger>
-            <TabsTrigger value="old">Lab results</TabsTrigger>
+        <Tabs defaultValue="current" className="flex flex-col gap-5">
+          <TabsList className="self-stretch sm:self-start">
+            <TabsTrigger
+              className="flex-1 border border-transparent px-4 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none sm:flex-none"
+              value="current"
+            >
+              Patient record
+            </TabsTrigger>
+            <TabsTrigger
+              className="flex-1 border border-transparent px-4 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:shadow-none sm:flex-none"
+              value="old"
+            >
+              Lab results
+            </TabsTrigger>
           </TabsList>
 
           <Card className="p-5">
