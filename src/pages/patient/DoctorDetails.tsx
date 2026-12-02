@@ -15,6 +15,8 @@ import PatientLabResultsByDoctor from "@/components/PatientLabResultsByDoctor";
 
 const DoctorDetails = () => {
   const { doctorId, doctorName, doctorStatus } = useParams();
+  const name = doctorName?.trim();
+  const title = !name ? "Doctor details" : /^dr(?:\.\s*|\s+|$)/i.test(name) ? name : `Dr. ${name}`;
   const {
     getDoctorDetails,
     doctorDetailsList,
@@ -79,7 +81,7 @@ const DoctorDetails = () => {
             currentPage="Doctor details"
           />
           <PageHeader
-            title={doctorName ? `Dr. ${doctorName}` : "Doctor details"}
+            title={title}
             description="Records this clinician has authored, and the labs they can see."
             actions={
               <Badge variant={doctorStatus === "current" ? "success" : "muted"}>

@@ -71,7 +71,9 @@ const RenderDoctorAccordion = ({
                 <AvatarFallback>{initials(doctor.doctor.name)}</AvatarFallback>
               </Avatar>
               <span className="truncate font-medium">
-                Dr. {doctor.doctor.name}
+                {/^\s*dr(?:\.\s*|\s+|$)/i.test(doctor.doctor.name)
+                  ? doctor.doctor.name.trim()
+                  : `Dr. ${doctor.doctor.name.trim()}`}
               </span>
               <Badge
                 variant={
